@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disaster Eye</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">DE</div>
+      <div>
+        <h1>Disaster Eye</h1>
+        <p>Weather, earthquake activity, safety tips, and emergency contacts</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-panel">
+      <div class="weather-card card">
+        <div class="weather-header">
+          <div>
+            <h2>Local Weather</h2>
+            <p>Powered by live no-key weather data</p>
+          </div>
+          <span id="weather-status">Loading…</span>
+        </div>
+        <form class="location-form" id="location-form">
+          <label for="location-search">Search location</label>
+          <div class="location-controls">
+            <input id="location-search" name="location-search" type="search" placeholder="City or place" autocomplete="off" />
+            <button type="submit">Search</button>
+            <button type="button" id="use-location">Use my location</button>
+          </div>
+        </form>
+        <div class="weather-body">
+          <div>
+            <p><strong>Location:</strong> <span id="location-name">Detecting...</span></p>
+            <p><strong>Temperature:</strong> <span id="temperature">--</span></p>
+            <p><strong>Conditions:</strong> <span id="weather-description">--</span></p>
+            <p><strong>Humidity:</strong> <span id="humidity">--</span></p>
+            <p><strong>Wind:</strong> <span id="wind-speed">--</span></p>
+            <p><strong>Updated:</strong> <span id="weather-updated">--</span></p>
+          </div>
+          <div class="weather-icon" id="weather-icon">☀️</div>
+        </div>
+      </div>
+
+      <div class="alerts-card card" id="alert-banner" aria-live="polite">
+        <h2>Alerts</h2>
+        <div id="alert-text">No current alerts.</div>
+      </div>
+    </section>
+
+    <section class="map-section card">
+      <div class="section-heading">
+        <div>
+          <h2>Live Map</h2>
+          <p>Earthquakes and selected location</p>
+        </div>
+        <span id="map-status">Loading map...</span>
+      </div>
+      <div id="map"></div>
+    </section>
+
+    <section class="earthquake-section">
+      <div class="section-heading">
+        <div>
+          <h2>Recent Earthquakes</h2>
+          <p>Latest global activity from USGS</p>
+        </div>
+        <span id="earthquake-status">Loading...</span>
+      </div>
+      <div id="earthquake-list" class="earthquake-list"></div>
+    </section>
+
+    <section class="tips-section">
+      <div class="section-heading">
+        <div>
+          <h2>Safety Tips</h2>
+          <p>Preparedness advice for common disasters.</p>
+        </div>
+      </div>
+      <div class="tips-grid" id="tips-grid"></div>
+    </section>
+
+    <section class="contacts-section">
+      <div class="section-heading">
+        <div>
+          <h2>Emergency Contacts</h2>
+          <p>Save or call these resources when you need help.</p>
+        </div>
+      </div>
+      <div id="contacts-list" class="contacts-list"></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="data/emergency-contacts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,434 @@
+:root {
+  --background: #111316;
+  --surface: #181c21;
+  --surface-strong: #20262d;
+  --surface-soft: #15191e;
+  --border: #303943;
+  --text: #f4f7fa;
+  --muted: #aeb9c5;
+  --accent: #f36b3d;
+  --accent-strong: #d94f2d;
+  --teal: #2fb7a4;
+  --success: #31b76a;
+  --danger: #e5484d;
+  --warning: #f5a524;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+body {
+  line-height: 1.5;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background: #15181c;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+}
+
+.logo {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  background: var(--accent);
+  color: #16110e;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.1rem;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+
+h2 {
+  margin-bottom: 0.25rem;
+  font-size: 1.15rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+.brand p,
+.weather-header p,
+.section-heading p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+main {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.hero-panel,
+.map-section,
+.earthquake-section,
+.tips-section,
+.contacts-section {
+  margin-bottom: 1.5rem;
+}
+
+.hero-panel {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.85fr);
+}
+
+.weather-header,
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+#weather-status,
+#map-status,
+#earthquake-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.9rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-strong);
+  color: var(--muted);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+[data-tone="success"] {
+  border-color: rgba(49, 183, 106, 0.35) !important;
+  color: #9be7b8 !important;
+}
+
+[data-tone="warning"] {
+  border-color: rgba(245, 165, 36, 0.4) !important;
+  color: #ffd58a !important;
+}
+
+[data-tone="danger"] {
+  border-color: rgba(229, 72, 77, 0.45) !important;
+  color: #ffb1b4 !important;
+}
+
+.location-form {
+  margin-top: 1rem;
+}
+
+.location-form label {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.location-controls {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) auto auto;
+  gap: 0.6rem;
+}
+
+.location-controls input {
+  min-width: 0;
+  height: 2.7rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0 0.8rem;
+  background: var(--surface-soft);
+  color: var(--text);
+  outline: none;
+}
+
+.location-controls input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(47, 183, 164, 0.16);
+}
+
+.location-controls button {
+  min-height: 2.7rem;
+  border-radius: 6px;
+  padding: 0 0.85rem;
+  background: var(--accent);
+  color: #17110d;
+  font-weight: 750;
+}
+
+.location-controls button[type="button"] {
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  color: var(--text);
+}
+
+.weather-body {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.25rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.weather-body p {
+  margin-bottom: 0.45rem;
+  color: var(--muted);
+}
+
+.weather-body strong {
+  color: var(--text);
+}
+
+.weather-icon {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  font-size: 3rem;
+}
+
+.alerts-card {
+  min-height: 100%;
+  border-left: 4px solid var(--warning);
+}
+
+#alert-banner.active {
+  border-left-color: var(--danger);
+}
+
+#alert-text {
+  margin-top: 1rem;
+  color: var(--text);
+}
+
+.alert-item {
+  margin-bottom: 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--danger);
+}
+
+.alert-item:last-child {
+  margin-bottom: 0;
+}
+
+#map {
+  height: 420px;
+  overflow: hidden;
+  margin-top: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #0c1014;
+}
+
+#map.map-fallback {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.earthquake-list,
+.contacts-list {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.earthquake-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.earthquake-item,
+.contact-item,
+.tip-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.earthquake-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  align-items: start;
+  padding: 0.95rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.earthquake-item.strong {
+  border-color: rgba(229, 72, 77, 0.45);
+}
+
+.quake-magnitude {
+  display: inline-grid;
+  place-items: center;
+  min-width: 3.2rem;
+  min-height: 2.25rem;
+  border-radius: 6px;
+  background: rgba(245, 165, 36, 0.16);
+  color: #ffd58a;
+  font-weight: 800;
+}
+
+.earthquake-item.strong .quake-magnitude {
+  background: rgba(229, 72, 77, 0.16);
+  color: #ffb1b4;
+}
+
+.earthquake-item p,
+.contact-item p,
+.tip-card p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.tip-card {
+  padding: 1rem;
+}
+
+.tip-card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.contact-item {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem;
+}
+
+.contact-item a {
+  width: fit-content;
+  color: #ff9a73;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.contact-item a:focus,
+.contact-item a:hover,
+.earthquake-item:focus,
+.earthquake-item:hover {
+  text-decoration: underline;
+}
+
+.empty-state {
+  margin: 0;
+  padding: 1rem;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .hero-panel,
+  .tips-grid,
+  .earthquake-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  main {
+    padding: 1rem;
+  }
+
+  .brand {
+    padding: 1rem;
+    align-items: flex-start;
+  }
+
+  .weather-header,
+  .section-heading,
+  .weather-body {
+    grid-template-columns: 1fr;
+  }
+
+  .weather-header,
+  .section-heading {
+    display: grid;
+  }
+
+  .location-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .location-controls button,
+  .location-controls input {
+    width: 100%;
+  }
+
+  .weather-icon {
+    width: 100%;
+    height: 5rem;
+  }
+
+  #map {
+    height: 340px;
+  }
+}
