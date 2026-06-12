@@ -4,7 +4,7 @@ const EARTHQUAKE_API_URL = 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/su
 const IPAPI_URL = 'https://ipapi.co/json/';
 
 const DEFAULT_LOCATION = {
-  latitude: 28.6139,
+  latitude: 28.6139,  
   longitude: 77.209,
   label: 'New Delhi, India',
 };
